@@ -1,4 +1,5 @@
-from agent import Agent
+from manager import design_team
+from team import run_team
 from tester import score
 
 TASK = ("Write a Python function roman_to_int(s) that converts "
@@ -12,7 +13,10 @@ TESTS = [
     "assert roman_to_int('MCMXCIV') == 1994",
 ]
 
-coder = Agent("coder", "You are a Python programmer. Reply with code only.")
-reply = coder.run(TASK)
+team = design_team(TASK)
+for agent in team:
+    print(agent.name, ":", agent.prompt)
+
+reply = run_team(team, TASK)
 print(reply)
 print("Score:", score(reply, TESTS))
