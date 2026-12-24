@@ -3,7 +3,7 @@ import ollama
 MODEL = "llama3.1:8b"
 
 
-def ask(system, user, fmt=None):
+def ask(system, user, fmt=None, temperature=0):
     response = ollama.chat(
         model=MODEL,
         messages=[
@@ -11,6 +11,6 @@ def ask(system, user, fmt=None):
             {"role": "user", "content": user},
         ],
         format=fmt,
-        options={"temperature": 0.2},
+        options={"temperature": temperature},
     )
     return response["message"]["content"]

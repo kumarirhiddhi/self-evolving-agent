@@ -12,7 +12,7 @@ Reply in JSON like this:
 
 def design_team(task):
     for _ in range(3):
-        reply = ask(SYSTEM, task, fmt="json")
+        reply = ask(SYSTEM, task, fmt="json", temperature=0.8)
         try:
             members = json.loads(reply)["agents"][:3]
             team = [Agent(str(m["name"]), str(m["prompt"])) for m in members]
