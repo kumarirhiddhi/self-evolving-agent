@@ -5,7 +5,8 @@ from llm import ask
 
 SYSTEM = """You design teams of AI agents that solve Python coding tasks.
 Agents work one after another, each seeing the previous agent's work.
-Use 1 to 3 agents. The last agent must reply with the final Python code only.
+Use 1 to 3 agents.
+Prompts must be general: never mention a specific task or function name. The last agent must reply with the final Python code only.
 Reply in JSON like this:
 {"agents": [{"name": "planner", "prompt": "You are ..."}]}"""
 
