@@ -13,19 +13,24 @@ with Ollama (llama3.1:8b).
 
 ## Results
 
-| Test | Single agent | Evolved team |
-|---|---|---|
-| Unseen set 1 (before handoff fix) | 1.00 | 0.38 |
-| Unseen set 2 (new run, after fix) | 1.00 | 1.00 |
+Latest run: 6 fresh tasks. Each setup saw one example test for repair and
+was scored on the other three. Fixer model: qwen2.5-coder:7b.
 
-So far the team has not beaten a single agent. These are small task sets,
-so this is an early finding, not a general conclusion.
+| Setup | No repair | With repair |
+|---|---|---|
+| Single agent | 0.83 | 1.00 |
+| Evolved team | 0.78 | 0.78 |
+
+The evolved team did not beat a single agent. An earlier 4-task run
+favoured the team with repair (0.75 vs 0.67), but that did not hold here.
+These are small task sets, so treat this as an early finding.
 
 ## What I learned
 
-- A later agent renamed a required function, so all tests for it failed.
-- The manager wrote prompts that named the training tasks. I added a rule
-  against this, which I have not re-tested yet.
+- More agents did not mean better code on these tasks.
+- Error feedback helped the single agent in this run.
+- Later agents can drift from the task, for example by renaming a function.
+- A small early win needs checking on fresh tasks.
 
 ## Run it (macOS)
 
@@ -34,6 +39,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ollama pull llama3.1:8b
+ollama pull qwen2.5-coder:7b
 python3 evolve.py
 python3 compare.py
 ~~~
