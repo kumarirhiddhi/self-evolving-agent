@@ -1,25 +1,25 @@
 HOLDOUT = [
-    {"task": "Write is_balanced(s): return True if the brackets ()[]{} in s "
-             "are balanced. Ignore other characters.",
-     "tests": ["assert is_balanced('{[()]}')",
-               "assert not is_balanced('([)]')",
-               "assert not is_balanced('((')",
-               "assert is_balanced('a(b)c')"]},
-    {"task": "Write rle(s): run-length encode a string, so 'aaab' "
-             "becomes 'a3b1'.",
-     "tests": ["assert rle('aaabccd') == 'a3b1c2d1'",
-               "assert rle('') == ''",
-               "assert rle('z' * 10) == 'z10'"]},
-    {"task": "Write merge_intervals(x): merge overlapping or touching "
-             "[start, end] lists and return them sorted.",
-     "tests": ["assert merge_intervals([[1,3],[2,6],[8,10]]) == [[1,6],[8,10]]",
-               "assert merge_intervals([]) == []",
-               "assert merge_intervals([[5,7],[1,2]]) == [[1,2],[5,7]]",
-               "assert merge_intervals([[1,4],[4,5]]) == [[1,5]]"]},
-    {"task": "Write to_base(n, b): return integer n as a lowercase string in "
-             "base b (2 to 36), with '-' for negatives.",
-     "tests": ["assert to_base(255, 16) == 'ff'",
-               "assert to_base(0, 2) == '0'",
-               "assert to_base(-5, 2) == '-101'",
-               "assert to_base(35, 36) == 'z'"]},
+    {"task": "Write caesar(s, k): shift letters by k places, wrapping around "
+             "and keeping case. Leave other characters unchanged.",
+     "tests": ["assert caesar('abc', 1) == 'bcd'",
+               "assert caesar('xyz', 3) == 'abc'",
+               "assert caesar('Hi, Z!', 1) == 'Ij, A!'",
+               "assert caesar('b', -2) == 'z'"]},
+    {"task": "Write spiral(m): return the elements of a matrix (list of rows) "
+             "in clockwise spiral order.",
+     "tests": ["assert spiral([[1,2],[3,4]]) == [1,2,4,3]",
+               "assert spiral([[1,2,3],[4,5,6],[7,8,9]]) == [1,2,3,6,9,8,7,4,5]",
+               "assert spiral([]) == []",
+               "assert spiral([[1],[2],[3]]) == [1,2,3]"]},
+    {"task": "Write add_binary(a, b): add two binary strings and return a "
+             "binary string. Do not use int() or bin().",
+     "tests": ["assert add_binary('11', '1') == '100'",
+               "assert add_binary('0', '0') == '0'",
+               "assert add_binary('1010', '1011') == '10101'"]},
+    {"task": "Write longest_unique(s): return the length of the longest "
+             "substring without repeated characters.",
+     "tests": ["assert longest_unique('abcabcbb') == 3",
+               "assert longest_unique('') == 0",
+               "assert longest_unique('pwwkew') == 3",
+               "assert longest_unique('abba') == 2"]},
 ]
