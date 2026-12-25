@@ -10,7 +10,7 @@ from tester import SANDBOX, extract_code, score
 
 EXAMPLE = [2, 0, 0, 0]
 fixer = Agent("fixer", "You fix Python code. Reply with the full corrected "
-                       "code only.")
+                       "code only.", model="qwen2.5-coder:7b")
 
 
 def get_error(reply, test):
@@ -27,6 +27,7 @@ def get_error(reply, test):
 def repair(reply, task, example):
     for _ in range(2):
         error = get_error(reply, example)
+        print("  example:", "passed" if error is None else error.strip()[-150:])
         if error is None:
             break
         reply = fixer.run("Task: " + task + "\n\nCode:\n" + extract_code(reply)

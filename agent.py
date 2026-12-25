@@ -2,12 +2,14 @@ from llm import ask
 
 
 class Agent:
-    def __init__(self, name, prompt):
+    def __init__(self, name, prompt, model=None):
         self.name = name
         self.prompt = prompt
+        self.model = model
 
     def run(self, task):
-        return ask(self.prompt, task)
+        extra = {'model': self.model} if self.model else {}
+        return ask(self.prompt, task, **extra)
 
 
 if __name__ == "__main__":
