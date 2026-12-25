@@ -8,7 +8,7 @@ from holdout import HOLDOUT
 from team import run_team
 from tester import SANDBOX, extract_code, score
 
-EXAMPLE = [2, 0, 0, 0]
+EXAMPLE = [0] * 6
 fixer = Agent("fixer", "You fix Python code. Reply with the full corrected "
                        "code only.", model="qwen2.5-coder:7b")
 
@@ -33,6 +33,7 @@ def repair(reply, task, example):
         reply = fixer.run("Task: " + task + "\n\nCode:\n" + extract_code(reply)
                           + "\n\nThis test failed: " + example
                           + "\nError:\n" + error)
+    print("  final:", "passed" if get_error(reply, example) is None else "failed")
     return reply
 
 

@@ -1,30 +1,36 @@
 HOLDOUT = [
-    {"task": "Write is_match(s, p): return True if pattern p matches the whole "
-             "string s. '.' matches any one character and '*' means zero or "
-             "more of the previous element. Do not import re.",
-     "tests": ["assert not is_match('aa', 'a')",
-               "assert is_match('ab', '.*')",
-               "assert is_match('aab', 'c*a*b')",
-               "assert not is_match('mississippi', 'mis*is*p*.')"]},
-    {"task": "Write count_breaks(s, words): return the number of ways to split "
-             "s into words from the list. Words can be reused. It must be "
-             "fast for long strings.",
-     "tests": ["assert count_breaks('catsanddog', "
-               "['cat','cats','and','sand','dog']) == 2",
-               "assert count_breaks('abc', ['ab']) == 0",
-               "assert count_breaks('a' * 30, ['a','aa']) == 1346269",
-               "assert count_breaks('a' * 80, ['a','aa']) > 10**16"]},
-    {"task": "Write min_window(s, t): return the shortest substring of s that "
-             "contains every character of t, including duplicates, or ''.",
-     "tests": ["assert min_window('ADOBECODEBANC', 'ABC') == 'BANC'",
-               "assert min_window('a', 'aa') == ''",
-               "assert min_window('aa', 'aa') == 'aa'",
-               "assert min_window('bba', 'ab') == 'ba'"]},
-    {"task": "Write decode(s): expand strings such as '3[a]2[bc]' into "
-             "'aaabcbc'. Brackets can be nested and counts can have "
-             "several digits.",
-     "tests": ["assert decode('3[a]2[bc]') == 'aaabcbc'",
-               "assert decode('3[a2[c]]') == 'accaccacc'",
-               "assert decode('10[a]') == 'a' * 10",
-               "assert decode('2[abc]3[cd]ef') == 'abcabccdcdcdef'"]},
+    {"task": "Write simplify(p): simplify an absolute Unix path.",
+     "tests": ["assert simplify('/a/./b/../../c/') == '/c'",
+               "assert simplify('/../') == '/'",
+               "assert simplify('/home//foo/') == '/home/foo'",
+               "assert simplify('/a/...') == '/a/...'"]},
+    {"task": "Write next_perm(nums): return the next lexicographic permutation "
+             "as a list. After the last one, return the first.",
+     "tests": ["assert next_perm([1,3,2]) == [2,1,3]",
+               "assert next_perm([1,2,3]) == [1,3,2]",
+               "assert next_perm([3,2,1]) == [1,2,3]",
+               "assert next_perm([1,1,5]) == [1,5,1]"]},
+    {"task": "Write int_to_roman(n): convert 1 to 3999 to a Roman numeral.",
+     "tests": ["assert int_to_roman(1994) == 'MCMXCIV'",
+               "assert int_to_roman(4) == 'IV'",
+               "assert int_to_roman(58) == 'LVIII'",
+               "assert int_to_roman(3999) == 'MMMCMXCIX'"]},
+    {"task": "Write trap(h): return how much rain water is trapped between "
+             "bars of the given heights.",
+     "tests": ["assert trap([0,1,0,2,1,0,1,3,2,1,2,1]) == 6",
+               "assert trap([4,2,0,3,2,5]) == 9",
+               "assert trap([]) == 0",
+               "assert trap([3,0,3]) == 3"]},
+    {"task": "Write coin_change(coins, amount): return the fewest coins that "
+             "make the amount, or -1 if impossible.",
+     "tests": ["assert coin_change([1,3,4], 6) == 2",
+               "assert coin_change([2], 3) == -1",
+               "assert coin_change([1], 0) == 0",
+               "assert coin_change([186,419,83,408], 6249) == 20"]},
+    {"task": "Write rpn(tokens): evaluate a list of Reverse Polish Notation "
+             "strings. Division truncates toward zero.",
+     "tests": ["assert rpn(['2','1','+','3','*']) == 9",
+               "assert rpn(['4','13','5','/','+']) == 6",
+               "assert rpn(['7','-2','/']) == -3",
+               "assert rpn(['5']) == 5"]},
 ]
